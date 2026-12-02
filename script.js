@@ -127,54 +127,60 @@ document.querySelectorAll('.js-tg').forEach(el => {
    вручную (Web Animations API), сам браузер отвечает только за то,
    что доступ к контенту закрытого модуля скрыт от скринридеров/поиска. */
 (() => {
-  const modules = [...document.querySelectorAll('#modules .mod')];
-  if (!modules.length) return;
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DURATION = 380;
-  const EASE = 'cubic-bezier(.22,.68,.24,1)';
-  const running = new WeakMap();
-
-  const animateHeight = (el, from, to, onDone) => {
-    running.get(el)?.cancel();
-    if (reduced) { onDone(); return; }
-    el.style.overflow = 'hidden';
-    const anim = el.animate(
-      [{ height: `${from}px` }, { height: `${to}px` }],
-      { duration: DURATION, easing: EASE, fill: 'both' }
-    );
-    running.set(el, anim);
-    anim.onfinish = () => {
-      running.delete(el);
-      onDone();
-      anim.cancel();
-      el.style.overflow = '';
-    };
-    anim.oncancel = () => running.delete(el);
-  };
-
-  const collapse = item => {
-    const inner = item.querySelector('.mod__in');
-    if (!inner || !item.open) return;
-    const from = inner.offsetHeight;
-    animateHeight(inner, from, 0, () => { item.open = false; });
-  };
-
-  const expand = item => {
-    item.open = true;
-    const inner = item.querySelector('.mod__in');
-    if (!inner) return;
-    const to = inner.scrollHeight;
-    animateHeight(inner, 0, to, () => {});
-  };
-
-  modules.forEach(item => {
+  const modules = [...document.querySelectorAll('#modules .mod')].flatMap(item => {
     const head = item.querySelector('.mod__head');
-    head.addEventListener('click', e => {
-      e.preventDefault();
-      if (item.open) { collapse(item); return; }
-      modules.forEach(other => { if (other !== item && other.open) collapse(other); });
-      expand(item);
+    const content = item.querySelector('.mod__in');
+    if (!head || !content) return [];
+
+    const panel = document.createElement('div');
+    panel.style.display = 'flow-root'; // Верхний отступ входит в высоту панели.
+    content.before(panel);
+    panel.append(content);
+    return [{ item, head, panel, opening: item.open, animation: null }];
+  });
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const setOpen = (module, open) => {
+    const { item, panel } = module;
+    const from = item.open ? panel.getBoundingClientRect().height : 0;
+    module.animation?.cancel();
+    module.animation = null;
+    module.opening = open;
+
+    if (motion.matches || typeof panel.animate !== 'function') {
+      item.open = open;
+      panel.style.overflow = '';
+      return;
+    }
+
+    item.open = true;
+    const to = open ? panel.getBoundingClientRect().height : 0;
+    panel.style.overflow = 'hidden';
+    const animation = panel.animate(
+      [{ height: `${from}px` }, { height: `${to}px` }],
+      { duration: 280, easing: 'cubic-bezier(.22,.68,.24,1)', fill: 'both' }
+    );
+    module.animation = animation;
+    animation.onfinish = () => {
+      if (module.animation !== animation) return;
+      item.open = open;
+      animation.cancel();
+      module.animation = null;
+      panel.style.overflow = '';
+    };
+  };
+
+  modules.forEach(module => {
+    module.head.addEventListener('click', event => {
+      event.preventDefault();
+      const open = !module.opening;
+      if (open) {
+        modules.forEach(other => {
+          if (other !== module && other.opening) setOpen(other, false);
+        });
+      }
+      setOpen(module, open);
     });
   });
 })();
@@ -200,6 +206,7 @@ document.querySelectorAll('.js-tg').forEach(el => {
   const show = i => {
     index = (i + items.length) % items.length;
     const src = items[index];
+    img.classList.toggle('lb__img--trim', Boolean(src.closest('.mini-course__review--trim')));
     img.src = src.currentSrc || src.src;
     img.alt = src.alt;
     count.textContent = `${index + 1} / ${items.length}`;

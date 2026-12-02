@@ -628,6 +628,7 @@
 }
 
 .mini-course .mod__in {
+  animation: none;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.5vw, 32px);
 }
@@ -754,13 +755,13 @@
   outline-offset: -4px;
 }
 
-/* Поля исходников убираем только в миниатюрах. */
-.mini-course__review--trim img {
+/* Узкие поля внутри отдельных исходных снимков. */
+.mini-course__review--trim img,
+.mini-course .lb__img--trim {
   transform: scale(1.028);
 }
 
 .mini-course .lb__img {
-  object-fit: contain;
   background: transparent;
 }
 
