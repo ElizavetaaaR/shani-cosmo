@@ -209,6 +209,15 @@ document.querySelectorAll('.js-tg').forEach(el => {
     img.classList.toggle('lb__img--trim', Boolean(src.closest('.mini-course__review--trim')));
     img.src = src.currentSrc || src.src;
     img.alt = src.alt;
+    if (src.dataset.fullSrc) {
+      const full = new Image();
+      full.src = src.dataset.fullSrc;
+      full.decode().then(() => {
+        if (items[index] === src) img.src = full.src;
+      }).catch(() => {
+        // Если оригинал недоступен, оставляем миниатюру.
+      });
+    }
     count.textContent = `${index + 1} / ${items.length}`;
   };
 
