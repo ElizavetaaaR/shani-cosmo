@@ -1,0 +1,8 @@
+.obsidian/
+*.md
+.DS_Store
+seven.html
+seven.css
+/life-planner/
+/life-planner*-deployment.tar.gz
+/style.css
