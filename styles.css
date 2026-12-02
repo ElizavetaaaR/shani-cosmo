@@ -1102,29 +1102,41 @@ a{ color:inherit; }
   background:var(--night-2); color:rgba(255,255,255,.46); padding:48px 0 20px;
   border-top:1px solid rgba(255,255,255,.08); font-size:12.5px;
 }
-.ftr__grid{ display:flex; flex-wrap:wrap; gap:30px; justify-content:space-between; }
+.ftr__grid{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(24px,4.2vw,58px); align-items:start;
+}
 .ftr__name{ margin:0; font-family:var(--serif); font-weight:500; font-size:23px; color:#fff; }
 .ftr__name--logo{ font-size:20px; letter-spacing:.16em; text-transform:uppercase; }
 .ftr__role{ margin:3px 0 14px; }
+.ftr__links{ margin:0 0 7px; overflow-wrap:anywhere; }
 .ftr__links a{ color:var(--gold); text-decoration:none; }
 .ftr__links a:hover{ text-decoration:underline; }
-.ftr__legal{ text-align:right; }
-.ftr__legal p{ margin:0 0 9px; }
+.ftr__links sup{ line-height:0; }
+.ftr__legal > p{ margin:0 0 7px; }
 .ftr__legal a{ color:rgba(255,255,255,.6); }
-.ftr__contacts-h{
-  margin:0 0 14px; font-family:var(--serif); font-size:17px; font-weight:500; color:#fff;
+.ftr__heading{
+  margin:0 0 13px; font-family:var(--serif); font-size:21px;
+  line-height:1.55; font-weight:500; color:#fff;
 }
-.ftr__socials{ display:flex; justify-content:flex-end; gap:10px; margin-bottom:16px; }
+.ftr__socials{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
 .ftr__socials a{
-  display:flex; align-items:center; justify-content:center;
-  width:44px; height:44px; border:1px solid rgba(255,255,255,.16); border-radius:10px;
-  color:rgba(255,255,255,.7); transition:border-color .25s var(--ease), color .25s var(--ease);
+  display:flex; align-items:center; gap:6px; min-height:40px; padding:6px 11px;
+  border:1px solid rgba(255,255,255,.16); border-radius:10px; text-decoration:none;
+  color:rgba(255,255,255,.78); transition:border-color .25s var(--ease), color .25s var(--ease);
 }
 .ftr__socials a:hover{ border-color:var(--gold); color:var(--gold); }
-.ftr__socials svg{ width:19px; height:19px; }
+.ftr__socials svg{ width:17px; height:17px; }
+.ftr__business{
+  margin:0 0 12px;
+  color:rgba(255,255,255,.78); font-size:13px; font-style:normal; line-height:1.55;
+  overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+}
+.ftr__business p{ margin:0; }
+.ftr__business-name{ color:#fff; font-weight:500; }
 .ftr__meta{
   margin:18px 0 0; padding-top:16px; border-top:1px solid rgba(255,255,255,.07);
-  font-size:10.5px; line-height:1.5; color:rgba(255,255,255,.26);
+  font-size:11px; line-height:1.5; color:rgba(255,255,255,.64);
 }
 .ftr__credit{
   margin:16px 0 0; font-size:10.5px; color:rgba(255,255,255,.26);
@@ -1189,9 +1201,8 @@ a{ color:inherit; }
   .doc{ grid-template-columns:1fr; }
   .ph--doc{ aspect-ratio:16/10; max-width:440px; }
   .fit{ grid-template-columns:1fr; }
-  .ftr__grid{ flex-direction:column; }
-  .ftr__legal{ text-align:left; }
-  .ftr__socials{ justify-content:flex-start; }
+  .ftr__grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ftr__grid > :first-child{ grid-column:1 / -1; }
 
   .shift{ grid-template-columns:1fr; }
   .shift__axis{ height:56px; }
@@ -1203,6 +1214,7 @@ a{ color:inherit; }
 }
 
 @media (max-width:640px){
+  .ftr__grid{ grid-template-columns:minmax(0,1fr); gap:22px; }
   /* бейдж и счётчик не переносятся сами — на узком экране
      уводим название модуля на отдельную строку */
   .mod{ padding:20px; }
