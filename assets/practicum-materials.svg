@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 136" fill="none">
+  <defs>
+    <linearGradient id="video" x1="37" y1="52" x2="165" y2="121" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8e9df"/>
+      <stop offset="1" stop-color="#e9cabc"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="138" y1="15" x2="223" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9ee"/>
+      <stop offset="1" stop-color="#efdcce"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="130" cy="111" rx="98" ry="15" fill="#9c6856" opacity=".09"/>
+  <path d="M37 84c4-26 50-59 92-65m-5 102c46-4 84-17 108-43" stroke="#ad8072" stroke-opacity=".46" stroke-linecap="round"/>
+  <g transform="rotate(10 180 65)" stroke="#ae8272">
+    <path d="M148 17h48l16 16v75a6 6 0 0 1-6 6h-58a6 6 0 0 1-6-6V23a6 6 0 0 1 6-6Z" fill="url(#paper)"/>
+    <path d="M196 17v12a4 4 0 0 0 4 4h12" stroke-linejoin="round"/>
+    <path d="m154 46 3 3 5-6m-8 17 3 3 5-6m-8 17 3 3 5-6m7-25h26m-26 14h30m-30 14h22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M187 101c-4-3-4-7 0-11 4 4 4 8 0 11Zm0 0c-4 1-7-2-7-6 4 0 7 3 7 6Zm0 0c4 1 7-2 7-6-4 0-7 3-7 6Z" stroke-linejoin="round"/>
+  </g>
+  <g transform="rotate(-8 94 87)">
+    <rect x="34" y="52" width="120" height="70" rx="10" fill="url(#video)" stroke="#ae8272"/>
+    <rect x="42" y="60" width="104" height="43" rx="5" fill="#fff5ec" fill-opacity=".72"/>
+    <circle cx="94" cy="81.5" r="13" fill="#8b5248"/>
+    <path d="m91 76 8 5.5-8 5.5V76Z" fill="#fff7ec" stroke="#fff7ec" stroke-linejoin="round"/>
+    <path d="M46 111h95" stroke="#b28778" stroke-linecap="round"/>
+    <path d="M46 111h35" stroke="#8b5248" stroke-linecap="round"/>
+    <circle cx="81" cy="111" r="2.5" fill="#8b5248"/>
+  </g>
+  <circle cx="113" cy="24" r="2" fill="#b48677"/>
+  <circle cx="230" cy="78" r="2" fill="#b48677"/>
+</svg>
