@@ -2,8 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://shanicosmo.ru/</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shanicosmo.ru/kosmetologiya-s-0.html</loc>
   </url>
 </urlset>
